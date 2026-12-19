@@ -2,6 +2,7 @@ const pbdApiPath = '/packbeforedark/api/lists';
 const pbdIdRx = /^[a-f\d-]{36}$/i;
 const pbdKeyRx = /^[a-f\d]{64}$/i;
 const pbdItemRx = /^[a-z0-9-]{1,90}$/i;
+const pbdAnimals = new Set(['frog','bear','raccoon','squirrel','skunk','possum','gecko']);
 const pbdGroups = new Set(['Sleep & shelter','Camp kitchen','Light & power','Camp comfort','Extras']);
 const pbdHeaders = {'content-type':'application/json;charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff','x-robots-tag':'noindex, nofollow'};
 const pbdResponse = (data,status=200)=>new Response(JSON.stringify(data),{status,headers:pbdHeaders});
@@ -9,7 +10,20 @@ const pbdFail = status=>pbdResponse({error:status},status);
 const pbdToken = ()=>[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const pbdDigest = async token=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const pbdText = (x,n)=>typeof x==='string' && x.length<=n && x.trim().length>0;
-const pbdState = row=>({title:row.title,items:Object.values(JSON.parse(row.items)).sort((a,b)=>a.rank-b.rank).map(({rank,...i})=>i),revision:row.revision,expires:row.expires});
+function pbdState(row, playerHash) {
+ const items=Object.values(JSON.parse(row.items)).sort((a,b)=>a.rank-b.rank);
+ const race=row.race?JSON.parse(row.race):null;
+ let board=null;
+ if(race){
+  const players=Object.entries(race.players).map(([animal,key])=>({
+   animal,
+   score:items.filter(item=>item.done&&item.raceCredit?.round===race.round&&item.raceCredit?.animal===animal).length,
+   you:key===playerHash
+  }));
+  board={players};
+ }
+ return {title:row.title,items:items.map(({id,text,group,done})=>({id,text,group,done})),revision:row.revision,expires:row.expires,race:board};
+}
 async function pbdJson(req) {
   if(req.headers.get('content-type')?.split(';')[0]!=='application/json') return null;
   const n=24576;
@@ -51,12 +65,14 @@ async function packApi(request,env){
   const id=action.slice(1), token=request.headers.get('authorization')?.slice(7);
   if(!action.startsWith('/') || !pbdIdRx.test(id) || !pbdKeyRx.test(token??'') || !request.headers.get('authorization')?.startsWith('Bearer '))return pbdFail(404);
   const hash=await pbdDigest(token);
-  const row=await db.prepare('SELECT title,items,revision,expires,guest_hash,owner_hash FROM pack_shared_lists WHERE id=? AND expires>? AND (guest_hash=? OR owner_hash=?)').bind(id,now,hash,hash).first();
+  const row=await db.prepare('SELECT title,items,revision,expires,guest_hash,owner_hash,race FROM pack_shared_lists WHERE id=? AND expires>? AND (guest_hash=? OR owner_hash=?)').bind(id,now,hash,hash).first();
   if(!row)return pbdFail(404);
   const isOwner=row.owner_hash===hash;
+  const playerKey=request.headers.get('x-pack-player')??'';
+  const playerHash=async()=>pbdKeyRx.test(playerKey)?pbdDigest(playerKey):null;
   if(method==='GET'){
     if(request.headers.get('x-pack-revision')===String(row.revision))return new Response(null,{status:304,headers:pbdHeaders});
-    return pbdResponse({...pbdState(row),isOwner});
+    return pbdResponse({...pbdState(row,row.race?await playerHash():null),isOwner});
   }
   if(method==='DELETE'){
     if(!isOwner)return pbdFail(403);
@@ -68,9 +84,30 @@ async function packApi(request,env){
   const auth=' WHERE id=? AND expires>? AND (guest_hash=? OR owner_hash=?)', args=[id,now,hash,hash];
   const path = i=>'$."'+i+'"';
   let result;
-  if(body.op==='check' && pbdItemRx.test(body.id) && typeof body.done==='boolean'){
-    const j=path(body.id);
-    result=await db.prepare('UPDATE pack_shared_lists SET items=json_set(items,?,json(?)),revision=revision+1'+auth+' AND json_type(items,?) IS NOT NULL').bind(j+'.done',String(body.done),...args,j).run();
+  if(body.op==='race-mode' && typeof body.enabled==='boolean'){
+   if(!isOwner)return pbdFail(403);
+   if(body.enabled){
+    result=await db.prepare("UPDATE pack_shared_lists SET race=json_object('round',revision+1,'players',json('{}')),revision=revision+1"+auth+' AND race IS NULL').bind(...args).run();
+   }else{
+    result=await db.prepare('UPDATE pack_shared_lists SET race=NULL,revision=revision+1'+auth+' AND race IS NOT NULL').bind(...args).run();
+   }
+  }else if(body.op==='race-join' && pbdAnimals.has(body.animal)){
+   const player=await playerHash();
+   if(!player)return pbdFail(400);
+   const animal='$.players.'+body.animal;
+   result=await db.prepare("UPDATE pack_shared_lists SET race=json_set(race,?,?),revision=revision+1"+auth+" AND race IS NOT NULL AND json_type(race,?) IS NULL AND NOT EXISTS (SELECT 1 FROM json_each(race,'$.players') WHERE value=?)").bind(animal,player,...args,animal,player).run();
+  }else if(body.op==='check' && typeof body.id==='string' && pbdItemRx.test(body.id) && typeof body.done==='boolean'){
+    const j=path(body.id), done=j+'.done', credit=j+'.raceCredit';
+    const player=body.done&&pbdAnimals.has(body.animal)?await playerHash():null;
+    // Claim only on a real false→true transition and only for this browser's registered animal.
+    // Unchecking clears the credit, and a duplicate check leaves it alone.
+    if(!body.done){
+     result=await db.prepare("UPDATE pack_shared_lists SET items=json_remove(json_set(items,?,json('false')),?),revision=revision+1"+auth+' AND json_type(items,?) IS NOT NULL').bind(done,credit,...args,j).run();
+    }else if(player){
+     result=await db.prepare("UPDATE pack_shared_lists SET items=CASE WHEN json_type(items,?)='false' AND json_extract(race,?)=? THEN json_set(items,?,json('true'),?,json_object('round',json_extract(race,'$.round'),'animal',?)) ELSE json_set(items,?,json('true')) END,revision=revision+1"+auth+' AND json_type(items,?) IS NOT NULL').bind(done,'$.players.'+body.animal,player,done,credit,body.animal,done,...args,j).run();
+    }else{
+     result=await db.prepare("UPDATE pack_shared_lists SET items=json_set(items,?,json('true')),revision=revision+1"+auth+' AND json_type(items,?) IS NOT NULL').bind(done,...args,j).run();
+    }
   }else if(body.op==='add'){
     const item=pbdItem(body.item,Date.now());
     if(!item)return pbdFail(400);

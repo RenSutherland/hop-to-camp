@@ -120,7 +120,23 @@ input::placeholder{color:var(--magic);opacity:1}
 .share-tools [hidden]{display:none!important}
 #share-status{font-size:17px;min-height:1.4em;margin:4px 0}
 #share-url,#owner-url{width:100%}
-.frog-hop{animation:frog-hop 9s steps(1,end) infinite;}.paused .frog-hop{animation-play-state:paused}@keyframes frog-hop{0%,29%{transform:translate(0,0)}30%{transform:translate(4px,-6px)}33%{transform:translate(9px,-9px)}36%{transform:translate(14px,-4px)}39%,64%{transform:translate(17px,0)}65%{transform:translate(12px,-6px)}68%{transform:translate(8px,-9px)}71%{transform:translate(4px,-4px)}74%,100%{transform:translate(0,0)}}@media(prefers-reduced-motion:reduce){.frog-hop{animation:none}}.brand-kicker{display:flex;align-items:center;gap:10px}.brand-kicker svg{width:32px;height:32px;display:block;flex:none}</style></head><body><div class="scene" id="scene"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
+.frog-hop{animation:frog-hop 9s steps(1,end) infinite;}.paused .frog-hop{animation-play-state:paused}@keyframes frog-hop{0%,29%{transform:translate(0,0)}30%{transform:translate(4px,-6px)}33%{transform:translate(9px,-9px)}36%{transform:translate(14px,-4px)}39%,64%{transform:translate(17px,0)}65%{transform:translate(12px,-6px)}68%{transform:translate(8px,-9px)}71%{transform:translate(4px,-4px)}74%,100%{transform:translate(0,0)}}@media(prefers-reduced-motion:reduce){.frog-hop{animation:none}}.brand-kicker{display:flex;align-items:center;gap:10px}.brand-kicker svg{width:32px;height:32px;display:block;flex:none}#camp-race{margin:.6rem 0 1.1rem;padding:.65rem .75rem;background:#232638;color:#fff2dd;border-radius:9px;}
+#camp-race h2{font-size:clamp(14px,2.9vw,19px);line-height:1.4;margin:0 0 .35rem;color:#ffca88;}
+#camp-race p{font-size:10px;line-height:1.65;margin:.5rem 0;}
+#camp-race .race-buttons:not([hidden]){display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0;}
+#camp-race button{min-height:44px;max-width:100%;white-space:normal;font-size:10px;line-height:1.55;}
+#camp-race .race-pick{display:inline-flex;gap:.35rem;align-items:center;padding:.35rem .55rem;}
+#camp-race .race-animal{width:24px;height:24px;flex:none;}
+#race-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:.65rem;}
+#camp-race .race-row{min-width:0;margin:.15rem 0 .45rem;}
+#camp-race .race-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem;font-size:10px;margin-bottom:.2rem;line-height:1.5;}
+.race-track{position:relative;height:25px;margin:0 12px;}
+.race-track::before{content:"";position:absolute;inset:auto 0 3px;height:6px;background:repeating-linear-gradient(to right,#536c50 0,#536c50 calc(var(--tile) - 1px),#7f9c67 calc(var(--tile) - 1px),#7f9c67 var(--tile));}
+.race-runner{position:absolute;left:var(--to);bottom:1px;line-height:0;transform:translateX(-50%);}
+@keyframes race-advance{from{left:var(--from);transform:translate(-50%,0);}38%{transform:translate(-50%,-5px);}to{left:var(--to);transform:translate(-50%,0);}}
+@media(prefers-reduced-motion:no-preference){body:not(.readable) .race-runner.advancing{animation:race-advance .32s steps(4,end) both;}}
+#race-result{color:#cce8ae;}
+</style></head><body><div class="scene" id="scene"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
 <path fill="#171722" d="M0 0h400v112H0z"/><rect x="65" y="54" width="2" height="2" fill="#D2B2E8"/><rect x="74" y="41" width="1" height="1" fill="#FFF2DD"/><rect x="313" y="52" width="1" height="1" fill="#A5C886"/><rect x="99" y="21" width="1" height="1" fill="#D2B2E8"/><rect x="75" y="47" width="2" height="2" fill="#FFF2DD"/><rect x="245" y="55" width="1" height="1" fill="#A5C886"/><rect x="221" y="20" width="1" height="1" fill="#D2B2E8"/><rect x="117" y="16" width="1" height="1" fill="#FFF2DD"/><rect x="208" y="17" width="2" height="2" fill="#A5C886"/><rect x="75" y="45" width="1" height="1" fill="#D2B2E8"/><rect x="104" y="19" width="1" height="1" fill="#FFF2DD"/><rect x="22" y="33" width="1" height="1" fill="#A5C886"/><rect x="130" y="11" width="2" height="2" fill="#D2B2E8"/><rect x="56" y="33" width="1" height="1" fill="#FFF2DD"/><rect x="169" y="51" width="1" height="1" fill="#A5C886"/><rect x="74" y="18" width="1" height="1" fill="#D2B2E8"/><rect x="267" y="40" width="2" height="2" fill="#FFF2DD"/><rect x="361" y="53" width="1" height="1" fill="#A5C886"/><rect x="347" y="58" width="1" height="1" fill="#D2B2E8"/><rect x="146" y="46" width="1" height="1" fill="#FFF2DD"/><rect x="127" y="50" width="2" height="2" fill="#A5C886"/><rect x="237" y="15" width="1" height="1" fill="#D2B2E8"/><rect x="110" y="7" width="1" height="1" fill="#FFF2DD"/><rect x="153" y="47" width="1" height="1" fill="#A5C886"/><rect x="353" y="23" width="2" height="2" fill="#D2B2E8"/><rect x="48" y="40" width="1" height="1" fill="#FFF2DD"/><rect x="281" y="24" width="1" height="1" fill="#A5C886"/><rect x="379" y="14" width="1" height="1" fill="#D2B2E8"/><rect x="302" y="33" width="2" height="2" fill="#FFF2DD"/><rect x="93" y="19" width="1" height="1" fill="#A5C886"/><rect x="196" y="11" width="1" height="1" fill="#D2B2E8"/><rect x="24" y="34" width="1" height="1" fill="#FFF2DD"/><rect x="257" y="30" width="2" height="2" fill="#A5C886"/><rect x="89" y="31" width="1" height="1" fill="#D2B2E8"/><rect x="139" y="31" width="1" height="1" fill="#FFF2DD"/><rect x="266" y="49" width="1" height="1" fill="#A5C886"/><rect x="351" y="18" width="2" height="2" fill="#D2B2E8"/><rect x="125" y="18" width="1" height="1" fill="#FFF2DD"/><rect x="166" y="56" width="1" height="1" fill="#A5C886"/><rect x="308" y="19" width="1" height="1" fill="#D2B2E8"/><rect x="391" y="51" width="2" height="2" fill="#FFF2DD"/><rect x="282" y="33" width="1" height="1" fill="#A5C886"/><rect x="23" y="21" width="1" height="1" fill="#D2B2E8"/><rect x="109" y="10" width="1" height="1" fill="#FFF2DD"/><rect x="173" y="29" width="2" height="2" fill="#A5C886"/><rect x="353" y="51" width="1" height="1" fill="#D2B2E8"/><rect x="212" y="13" width="1" height="1" fill="#FFF2DD"/><rect x="263" y="59" width="1" height="1" fill="#A5C886"/><rect x="84" y="53" width="2" height="2" fill="#D2B2E8"/><rect x="263" y="40" width="1" height="1" fill="#FFF2DD"/><rect x="113" y="41" width="1" height="1" fill="#A5C886"/><rect x="237" y="43" width="1" height="1" fill="#D2B2E8"/><rect x="226" y="17" width="2" height="2" fill="#FFF2DD"/><rect x="351" y="33" width="1" height="1" fill="#A5C886"/><rect x="132" y="36" width="1" height="1" fill="#D2B2E8"/><rect x="158" y="36" width="1" height="1" fill="#FFF2DD"/><rect x="126" y="22" width="2" height="2" fill="#A5C886"/><rect x="25" y="7" width="1" height="1" fill="#D2B2E8"/><rect x="230" y="33" width="1" height="1" fill="#FFF2DD"/><rect x="359" y="42" width="1" height="1" fill="#A5C886"/><rect x="137" y="35" width="2" height="2" fill="#D2B2E8"/><rect x="78" y="50" width="1" height="1" fill="#FFF2DD"/><rect x="275" y="39" width="1" height="1" fill="#A5C886"/><rect x="9" y="48" width="1" height="1" fill="#D2B2E8"/><rect x="241" y="30" width="2" height="2" fill="#FFF2DD"/><rect x="353" y="30" width="1" height="1" fill="#A5C886"/><rect x="51" y="21" width="1" height="1" fill="#D2B2E8"/><rect x="214" y="19" width="1" height="1" fill="#FFF2DD"/><rect x="293" y="13" width="2" height="2" fill="#A5C886"/><rect x="324" y="15" width="1" height="1" fill="#D2B2E8"/><rect x="68" y="50" width="1" height="1" fill="#FFF2DD"/><rect x="338" y="25" width="1" height="1" fill="#A5C886"/>
 <path fill="#FFF2DD" d="M235 17h12v3h4v4h3v12h-3v4h-4v3h-12v-3h-4v-4h-3V24h3v-4h4z"/><path fill="#171722" d="M241 14h14v27h-6v-3h-6v-5h-4V22h2z"/>
 <path fill="#302741" d="M0 80V66h45v-8h31v-9h51v5h34v6h49v-6h33v-7h36v8h52v8h69v17z"/>
@@ -144,6 +160,7 @@ input::placeholder{color:var(--magic);opacity:1}
 <input id="share-url" readonly hidden aria-label="Guest invite">
 </div><p id="share-status" role="status"></p>
 <div class="meter"><progress id="bar" aria-label="Packing progress"></progress><output id="score" aria-live="polite"></output></div>
+<section id="camp-race" aria-labelledby="race-title" hidden><h2 id="race-title"></h2><p id="race-guide"></p><div id="race-animals" class="race-buttons" role="group" hidden></div><div id="race-board"></div><p id="race-result" role="status" hidden></p><button type="button" id="race-mode" hidden></button></section>
 <div id="pockets" class="inv-pockets" role="group" aria-label="Backpack pockets"></div><p class="inv-message" id="tap">Tap a slot to pack it.</p><div id="inventory"><div id="groups" class="grid"></div></div>
 <section class="adder"><h2 id="addhead">Add something to pack</h2><form id="add" class="fields"><label class="sr" for="name" id="namelabel">Item name</label><input id="name" placeholder="e.g. Extra socks" maxlength="150" required><label class="sr" for="category" id="catlabel">Category</label><select id="category"></select><button id="addbutton" class="primary" type="submit">+ Add item</button></form></section>
 <footer id="hint">Works offline. Changes stay in this browser on this device.</footer>
@@ -236,7 +253,7 @@ function ask({title,copy='',name=null,accept,action}){
 }
 
 function render(){
- buildPockets();updateCopy();shareCopy();
+ buildPockets();updateCopy();shareCopy();renderRace();
  const title=isES()&&state.title===config.title?config.title:state.title;$('title').textContent=title;$('sub').textContent=isES()?"Salir de casa es el jefe final.":config.subtitle;document.title=title;
  $('groups').replaceChildren();
  for(const g of viewGroups()){
@@ -245,7 +262,7 @@ function render(){
   for(const i of items){
    const row=document.createElement('div'),label=document.createElement('label'),check=document.createElement('input'),text=document.createElement('span'),del=document.createElement('button');
    row.className='row';check.type='checkbox';check.checked=i.done;text.textContent=textItem(i);
-   check.onchange=()=>{if(linked){const done=check.checked;check.checked=i.done;void pushShared({op:"check",id:i.id,done});return;}i.done=check.checked;save();progress();};const mark=document.createElement('span');mark.className='mark';mark.append(check,slotIcon(g,i.text));label.append(mark,text);
+   check.onchange=()=>{if(linked){const done=check.checked;check.checked=i.done;void pushShared({op:"check",id:i.id,done,animal:state.race?.players.find(p=>p.you)?.animal});return;}i.done=check.checked;save();progress();};const mark=document.createElement('span');mark.className='mark';mark.append(check,slotIcon(g,i.text));label.append(mark,text);
    del.type='button';del.className='remove';del.textContent='X';del.setAttribute('aria-label',tr('remove')+textItem(i));del.onclick=()=>ask({title:isES()?'Quitar artículo':'Remove item',copy:textItem(i),accept:isES()?'Quitar':'Remove',action:()=>{if(linked){void pushShared({op:'remove',id:i.id});return;}state.items=state.items.filter(x=>x.id!==i.id);save();render();}});
    row.append(label,del);slots.append(row);
   }
@@ -264,6 +281,87 @@ const linkedSpanish={};
 const L=(en,es)=>isES()?es:en;
 let linked=null, linkedRevision=0, linking=false, linkedBusy=false, knownGuest=null, linkedGroupMemo='', queued=false, linkUnavailable=false;
 const apiRoot='/packbeforedark/api/lists';
+const raceNames={frog:['Frog','Rana'],bear:['Bear','Oso'],raccoon:['Raccoon','Mapache'],squirrel:['Squirrel','Ardilla'],skunk:['Skunk','Zorrillo'],possum:['Possum','Zarigüeya'],gecko:['Gecko','Geco']};
+const raceArt={
+ frog:[['#131323','M2 2h4v2h4V2h4v4h2v7h-2v2H2v-2H0V6h2z'],['#a5c886','M3 3h2v2h6V3h2v4h2v5h-2v2H3v-2H1V7h2z'],['#536c50','M2 10h2v1h8v-1h2v2h-3v1H5v-1H2z'],['#131323','M4 6h2v2H4z M10 6h2v2h-2z']],
+ bear:[['#131323','M1 2h5v2h4V2h5v5h1v6h-2v2H2v-2H0V7h1z'],['#a17c50','M2 3h3v2h6V3h3v5h1v4h-2v2H3v-2H1V8h1z'],['#ffca88','M5 9h6v4H5z'],['#131323','M4 7h2v2H4z M10 7h2v2h-2z M7 10h2v2H7z']],
+ raccoon:[['#131323','M1 1h4v2h6V1h4v5h1v6h-2v2h-4v1H6v-1H2v-2H0V6h1z'],['#aaa9c0','M2 2h2v2h8V2h2v5h1v4h-2v2H9v1H7v-1H3v-2H1V7h1z'],['#fff2dd','M3 6h10v5h-3v2H6v-2H3z'],['#343345','M2 7h5v3H2z M9 7h5v3H9z M7 11h2v1H7z'],['#fff2dd','M4 8h1v1H4z M11 8h1v1h-1z']],
+ squirrel:[['#131323','M2 0h4v2h4V0h4v6h2v7h-2v2H2v-2H0V6h2z'],['#ce8a5b','M3 1h2v2h6V1h2v6h2v5h-2v2H3v-2H1V7h2z'],['#ffca88','M2 8h3v2h6V8h3v4h-2v2H4v-2H2z'],['#131323','M4 6h2v2H4z M10 6h2v2h-2z M7 10h2v2H7z']],
+ skunk:[['#131323','M1 1h5v3h4V1h5v6h1v6h-2v2H2v-2H0V7h1z'],['#5e507c','M2 2h3v3h6V2h3v6h1v4h-2v2H3v-2H1V8h1z'],['#fff2dd','M3 3h2v3h2v2h2V6h2V3h2v3h-1v2h-2v3h-1v2H7v-2H6V8H4V6H3z'],['#131323','M3 8h2v2H3z M11 8h2v2h-2z M7 11h2v1H7z']],
+ possum:[['#131323','M1 1h5v4h4V1h5v7h1v4h-4v2h-2v1H6v-1H4v-2H0V8h1z'],['#a48da9','M2 2h3v4h6V2h3v6h1v3h-3v2h-2v1H6v-1H4v-2H1V8h1z'],['#fff2dd','M4 5h8v3h1v3h-3v3H6v-3H3V8h1z'],['#131323','M4 8h2v2H4z M10 8h2v2h-2z'],['#e38475','M3 3h1v2H3z M12 3h1v2h-1z M7 12h2v2H7z']],
+ gecko:[['#131323','M2 2h5v2h2V2h5v4h2v6h-2v3H2v-3H0V6h2z'],['#79bfc2','M3 3h3v2h4V3h3v4h2v4h-2v3H3v-3H1V7h2z'],['#cce8ae','M3 6h4v4H3z M9 6h4v4H9z'],['#131323','M4 7h2v2H4z M10 7h2v2h-2z M5 12h6v1H5z'],['#536c50','M7 6h2v1H7z M2 10h2v1H2z M12 10h2v1h-2z']]
+};
+let racePrior={},raceWasOpen=false,raceJoiningKey=null;
+const raceName=animal=>L(...raceNames[animal]);
+function raceBadge(animal){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 16 16');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','race-animal');svg.setAttribute('shape-rendering','crispEdges');
+ for(const [fill,d] of raceArt[animal]){const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('fill',fill);p.setAttribute('d',d);svg.append(p);}
+ return svg;
+}
+function racePlayerKey(){
+ if(!linked)return null;
+ if(raceJoiningKey)return raceJoiningKey;
+ try{return localStorage.getItem('pack-racer-'+linked.id);}catch{return null;}
+}
+function renderRace(){
+ const race=linked?state.race:null, owner=!!linked?.isOwner, section=$('camp-race');
+ section.hidden=!(linked&&linkedRevision&&(race||owner));
+ if(section.hidden)return;
+ $('race-title').textContent=L('Camp Race','Carrera de campamento');
+ $('race-guide').textContent=race?L('Each item you pack moves your animal one tile. Unchecking it takes the point back.','Cada artículo que empacas hace avanzar a tu animal una casilla. Si lo desmarcas, pierdes ese punto.'):L('Optional: pick animals and race to pack a shared list.','Opcional: elijan animales y compitan para empacar la lista compartida.');
+ const mode=$('race-mode');
+ mode.hidden=!owner;mode.textContent=race?L('End race','Terminar carrera'):L('Start a race','Iniciar carrera');
+ mode.onclick=()=>{
+  if(!race){void pushShared({op:'race-mode',enabled:true});return;}
+  ask({title:L('End this race?','¿Terminar esta carrera?'),copy:L('Scores will clear. Your packing list will stay the same.','Se borrarán los puntos. Tu lista de equipaje no cambiará.'),accept:L('End race','Terminar carrera'),action:()=>void pushShared({op:'race-mode',enabled:false})});
+ };
+ const bank=$('race-animals'), board=$('race-board'), result=$('race-result');
+ bank.replaceChildren();board.replaceChildren();result.hidden=true;
+ if(!race){bank.hidden=true;racePrior={};raceWasOpen=false;return;}
+ const you=race.players.find(p=>p.you);
+ bank.hidden=!!you;
+ bank.setAttribute('aria-label',L('Pick an animal','Elige un animal'));
+ const total=state.items.length, finished=total>0&&state.items.every(i=>i.done);
+ if(finished)bank.hidden=true;
+ if(!you&&!finished){
+  if(race.players.length===Object.keys(raceNames).length){
+   const full=document.createElement('p');full.textContent=L('All animals are taken. You can still help pack.','Todos los animales ya tienen jugador. Aun así puedes ayudar a empacar.');bank.append(full);
+  }else for(const animal of Object.keys(raceNames)){
+   const b=document.createElement('button');b.type='button';b.className='race-pick';b.append(raceBadge(animal),document.createTextNode(raceName(animal)));
+   b.disabled=race.players.some(p=>p.animal===animal);
+   if(b.disabled)b.setAttribute('aria-label',raceName(animal)+L(' (taken)',' (ocupado)'));
+   b.onclick=()=>{
+    if(linkedBusy)return;
+    raceJoiningKey=racePlayerKey()||[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    try{localStorage.setItem('pack-racer-'+linked.id,raceJoiningKey);}catch{}
+    void pushShared({op:'race-join',animal});
+   };
+   bank.append(b);
+  }
+ }
+ const scores={};
+ for(const {animal,score,you} of race.players){
+  scores[animal]=score;
+  const row=document.createElement('div'),label=document.createElement('div'),track=document.createElement('div'),runner=document.createElement('span');
+  row.className='race-row';label.className='race-label';track.className='race-track';track.setAttribute('aria-hidden','true');
+  const name=document.createElement('span'),count=document.createElement('span');
+  name.textContent=raceName(animal)+(you?L(' (you)',' (tú)'):'');count.textContent=score+'/'+total;label.append(name,count);
+  runner.className='race-runner';runner.append(raceBadge(animal));track.append(runner);
+  track.style.setProperty('--tile',Math.max(100/(total||1),1)+'%');
+  const position=n=>Math.min(100,n*100/(total||1))+'%';
+  runner.style.setProperty('--to',position(score));
+  runner.style.setProperty('--from',position(racePrior[animal]??0));
+  if(raceWasOpen&&!state.paused&&score>(racePrior[animal]??0))runner.classList.add('advancing');
+  row.append(label,track);board.append(row);
+ }
+ if(finished){
+  const max=Math.max(0,...race.players.map(p=>p.score)), winners=race.players.filter(p=>p.score===max).map(p=>raceName(p.animal));
+  result.hidden=false;
+  result.textContent=max===0?L('All packed!','¡Todo empacado!'):winners.length===1?L(winners[0]+' wins!','¡Gana '+winners[0]+'!'):L('Tie: '+winners.join(', '),'Empate: '+winners.join(', '));
+ }
+ racePrior=scores;raceWasOpen=true;
+}
 function viewGroups(){
  if(!linked&&!state.customList)return Object.keys(config.groups);
  const groups=linkedGroups.filter(g=>state.items.some(i=>i.group===g)||state.extraGroups?.includes(g));
@@ -302,7 +400,11 @@ function readLink(){
 async function api(suffix='',method='GET',value){
  const headers={};
  if(value!==undefined)headers['Content-Type']='application/json';
- if(suffix&&linked)headers.Authorization='Bearer '+linked.token;
+ if(suffix&&linked){
+  headers.Authorization='Bearer '+linked.token;
+  const player=racePlayerKey();
+  if(player)headers['X-Pack-Player']=player;
+ }
  if(method==='GET'&&linkedRevision)headers['X-Pack-Revision']=String(linkedRevision);
  return fetch(apiRoot+suffix,{method,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers,body:value===undefined?undefined:JSON.stringify(value)});
 }
@@ -332,7 +434,7 @@ async function fetchShared(force=false){
   const body=await r.json();
   if(queued){return;}
   linkUnavailable=false;linkedRevision=body.revision;linked.isOwner=body.isOwner;
-  state={...state,title:body.title,items:body.items,customList:true};
+  state={...state,title:body.title,items:body.items,customList:true,race:body.race};
   render();setSharedButtons();
  }catch {
   linkUnavailable=true;
@@ -385,7 +487,7 @@ $('import-file').onchange=async()=>{
 };
 $('exit-shared').onclick=()=>{location.assign('/packbeforedark/');};
 $('local-copy').onclick=()=>ask({title:L('Save a solo copy?','¿Guardar una copia individual?'),copy:L('This replaces your solo list on this device.','Esto reemplaza tu lista individual en este dispositivo.'),accept:L('Save solo copy','Guardar copia'),action:()=>{
- linked=null;state.customList=true;save();location.assign('/packbeforedark/');
+ linked=null;delete state.race;state.customList=true;save();location.assign('/packbeforedark/');
 }});
 $('stop-sharing').onclick=()=>ask({title:L('Delete this shared list?','¿Eliminar esta lista compartida?'),copy:L('This disables the invite for everyone. Your solo list is separate.','La invitación dejará de funcionar. Tu lista individual es independiente.'),accept:L('Delete shared list','Eliminar lista'),action:async()=>{
  try{const r=await api('/'+linked.id,'DELETE');if(!r.ok)throw Error();location.assign('/packbeforedark/');}
