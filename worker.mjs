@@ -39,7 +39,7 @@ async function pbdJson(req) {
   } catch { return null; }
 }
 function pbdItem(i,rank){
- if(!i || !pbdItemRx.test(i.id) || !pbdText(i.text,150) || !pbdGroups.has(i.group) || typeof i.done!=='boolean') return null;
+ if(!i || typeof i.id!=='string' || !pbdItemRx.test(i.id) || !pbdText(i.text,150) || !pbdGroups.has(i.group) || typeof i.done!=='boolean') return null;
  return {id:i.id,text:i.text.trim(),group:i.group,done:i.done,rank};
 }
 async function packApi(request,env){
@@ -124,14 +124,18 @@ async function packApi(request,env){
  }catch {return pbdFail(503);}
 }
 
+
+const ownJSON = (v) => Response.json(v, {headers:{'cache-control':'no-store'}});
 export default {
   fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const {pathname} = url;
     if (pathname === pbdApiPath || pathname.startsWith(pbdApiPath + '/')) return packApi(request, env);
-    if (pathname === '/' || pathname === '/packbeforedark') {
-      return Response.redirect(new URL('/packbeforedark/', request.url), 302);
-    }
-    if (pathname === '/packbeforedark/' || pathname === '/packbeforedark/index.html') return env.ASSETS.fetch(new URL('/index.html', request.url));
-    return new Response('Not found', { status: 404 });
-  },
+    // Standalone self-hosting uses the owner's own D1, not the hosted entitlement system.
+    if (pathname === '/packbeforedark/api/host/status') return ownJSON({mode:'off'});
+    if (pathname === '/' || pathname === '/packbeforedark') return Response.redirect(new URL('/packbeforedark/', url), 302);
+    if (pathname === '/packbeforedark/' || pathname === '/packbeforedark/index.html') return env.ASSETS.fetch(new URL('/index.html', url));
+    if (pathname === '/packbeforedark/platformer.html') return env.ASSETS.fetch(new URL('/platformer.html', url));
+    return new Response('Not found',{status:404});
+  }
 };

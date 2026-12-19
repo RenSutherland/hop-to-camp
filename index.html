@@ -120,6 +120,13 @@ input::placeholder{color:var(--magic);opacity:1}
 .share-tools [hidden]{display:none!important}
 #share-status{font-size:17px;min-height:1.4em;margin:4px 0}
 #share-url,#owner-url{width:100%}
+#guest-share{width:100%}
+#guest-label{display:block;margin:5px 0;color:var(--moon);font-size:12px}
+#guest-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#guest-actions #share-url{flex:1 1 12rem;min-width:0;cursor:copy}
+#guest-actions #share-list{order:1;max-width:100%;font-size:10px;min-height:44px}
+#guest-copy-status{order:2;flex-basis:100%;margin:0;color:var(--leaves);font-size:11px;line-height:1.5}
+#guest-copy-status:empty{display:none}
 .frog-hop{animation:frog-hop 9s steps(1,end) infinite;}.paused .frog-hop{animation-play-state:paused}@keyframes frog-hop{0%,29%{transform:translate(0,0)}30%{transform:translate(4px,-6px)}33%{transform:translate(9px,-9px)}36%{transform:translate(14px,-4px)}39%,64%{transform:translate(17px,0)}65%{transform:translate(12px,-6px)}68%{transform:translate(8px,-9px)}71%{transform:translate(4px,-4px)}74%,100%{transform:translate(0,0)}}@media(prefers-reduced-motion:reduce){.frog-hop{animation:none}}.brand-kicker{display:flex;align-items:center;gap:10px}.brand-kicker svg{width:32px;height:32px;display:block;flex:none}#camp-race{margin:.6rem 0 1.1rem;padding:.65rem .75rem;background:#232638;color:#fff2dd;border-radius:9px;}
 #camp-race h2{font-size:clamp(14px,2.9vw,19px);line-height:1.4;margin:0 0 .35rem;color:#ffca88;}
 #camp-race p{font-size:10px;line-height:1.65;margin:.5rem 0;}
@@ -136,6 +143,38 @@ input::placeholder{color:var(--magic);opacity:1}
 @keyframes race-advance{from{left:var(--from);transform:translate(-50%,0);}38%{transform:translate(-50%,-5px);}to{left:var(--to);transform:translate(-50%,0);}}
 @media(prefers-reduced-motion:no-preference){body:not(.readable) .race-runner.advancing{animation:race-advance .32s steps(4,end) both;}}
 #race-result{color:#cce8ae;}
+
+.solo-meter .meter-track{position:relative;flex:1;min-width:0;margin-inline:13px}
+.meter-track{display:flex;flex:1;min-width:0}
+.meter-track progress{width:100%}
+.solo-meter{margin-top:28px}
+#solo-runner{position:absolute;width:26px;height:24px;left:var(--frog-progress,0%);bottom:9px;transform:translateX(-50%);pointer-events:none;line-height:0}
+#solo-runner svg{width:26px;height:24px;overflow:visible}
+.solo-mode .scene .frog-hop{display:none}
+.solo-mode #share-status:empty{display:none}
+@media(max-width:420px){#solo-caption{font-size:13px;line-height:1.55}}
+#solo-invite:not([hidden]){display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px 14px;margin:-1px 0 18px;padding:7px 0 4px}
+#solo-caption{flex:1 1 15rem;line-height:1.5;color:var(--moon);margin:0}
+#solo-invite button{font-size:clamp(9px,2.5vw,11px);min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.solo-paused) #solo-runner{transition:left .29s steps(5,end)}
+ body:not(.solo-paused) #solo-runner.solo-hop svg{animation:solo-pack-hop .29s steps(5,end)}
+}
+@keyframes solo-pack-hop{0%,100%{transform:translateY(0)}43%{transform:translateY(-9px)}}
+@media print{#solo-invite,#solo-runner{display:none!important}.meter-track{margin-inline:0!important}}
+#host-gate{margin:0 0 1rem;padding:.8rem 1rem;background:#232638;color:#fff2dd;border-radius:9px;}
+#host-gate h2{margin:.25rem 0;font-size:clamp(15px,3vw,19px);line-height:1.4;color:#ffca88;}
+#host-gate p{font-size:11px;line-height:1.7;}
+#host-gate a:not([hidden]),#host-gate button:not([hidden]){display:inline-flex;align-items:center;min-height:44px;font-size:10px;padding:.45rem .55rem;margin:.2rem .3rem .2rem 0;white-space:normal;line-height:1.5;}
+#host-gate a{color:#fff2dd;text-underline-offset:.2em;}
+</style><style>
+#surprise-status{margin:.2rem 0 .85rem;color:var(--moon,#fff2dd)}
+#surprise-status.is-ready{color:var(--leaves,#cce8ae)}
+#bonus-open{display:inline-flex;min-height:44px;align-items:center;color:#171722;background:#ffca88;padding:.4rem .8rem;margin:.1rem 0 .8rem;text-decoration:none;box-shadow:3px 3px #131323}
+#bonus-open[hidden]{display:none}
+#bonus-open:hover{background:#CCE8AE}
+#bonus-open:focus-visible{outline:3px solid #d2b2e8;outline-offset:4px}
+@media print{#surprise-status,#bonus-open{display:none!important}}
 </style></head><body><div class="scene" id="scene"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
 <path fill="#171722" d="M0 0h400v112H0z"/><rect x="65" y="54" width="2" height="2" fill="#D2B2E8"/><rect x="74" y="41" width="1" height="1" fill="#FFF2DD"/><rect x="313" y="52" width="1" height="1" fill="#A5C886"/><rect x="99" y="21" width="1" height="1" fill="#D2B2E8"/><rect x="75" y="47" width="2" height="2" fill="#FFF2DD"/><rect x="245" y="55" width="1" height="1" fill="#A5C886"/><rect x="221" y="20" width="1" height="1" fill="#D2B2E8"/><rect x="117" y="16" width="1" height="1" fill="#FFF2DD"/><rect x="208" y="17" width="2" height="2" fill="#A5C886"/><rect x="75" y="45" width="1" height="1" fill="#D2B2E8"/><rect x="104" y="19" width="1" height="1" fill="#FFF2DD"/><rect x="22" y="33" width="1" height="1" fill="#A5C886"/><rect x="130" y="11" width="2" height="2" fill="#D2B2E8"/><rect x="56" y="33" width="1" height="1" fill="#FFF2DD"/><rect x="169" y="51" width="1" height="1" fill="#A5C886"/><rect x="74" y="18" width="1" height="1" fill="#D2B2E8"/><rect x="267" y="40" width="2" height="2" fill="#FFF2DD"/><rect x="361" y="53" width="1" height="1" fill="#A5C886"/><rect x="347" y="58" width="1" height="1" fill="#D2B2E8"/><rect x="146" y="46" width="1" height="1" fill="#FFF2DD"/><rect x="127" y="50" width="2" height="2" fill="#A5C886"/><rect x="237" y="15" width="1" height="1" fill="#D2B2E8"/><rect x="110" y="7" width="1" height="1" fill="#FFF2DD"/><rect x="153" y="47" width="1" height="1" fill="#A5C886"/><rect x="353" y="23" width="2" height="2" fill="#D2B2E8"/><rect x="48" y="40" width="1" height="1" fill="#FFF2DD"/><rect x="281" y="24" width="1" height="1" fill="#A5C886"/><rect x="379" y="14" width="1" height="1" fill="#D2B2E8"/><rect x="302" y="33" width="2" height="2" fill="#FFF2DD"/><rect x="93" y="19" width="1" height="1" fill="#A5C886"/><rect x="196" y="11" width="1" height="1" fill="#D2B2E8"/><rect x="24" y="34" width="1" height="1" fill="#FFF2DD"/><rect x="257" y="30" width="2" height="2" fill="#A5C886"/><rect x="89" y="31" width="1" height="1" fill="#D2B2E8"/><rect x="139" y="31" width="1" height="1" fill="#FFF2DD"/><rect x="266" y="49" width="1" height="1" fill="#A5C886"/><rect x="351" y="18" width="2" height="2" fill="#D2B2E8"/><rect x="125" y="18" width="1" height="1" fill="#FFF2DD"/><rect x="166" y="56" width="1" height="1" fill="#A5C886"/><rect x="308" y="19" width="1" height="1" fill="#D2B2E8"/><rect x="391" y="51" width="2" height="2" fill="#FFF2DD"/><rect x="282" y="33" width="1" height="1" fill="#A5C886"/><rect x="23" y="21" width="1" height="1" fill="#D2B2E8"/><rect x="109" y="10" width="1" height="1" fill="#FFF2DD"/><rect x="173" y="29" width="2" height="2" fill="#A5C886"/><rect x="353" y="51" width="1" height="1" fill="#D2B2E8"/><rect x="212" y="13" width="1" height="1" fill="#FFF2DD"/><rect x="263" y="59" width="1" height="1" fill="#A5C886"/><rect x="84" y="53" width="2" height="2" fill="#D2B2E8"/><rect x="263" y="40" width="1" height="1" fill="#FFF2DD"/><rect x="113" y="41" width="1" height="1" fill="#A5C886"/><rect x="237" y="43" width="1" height="1" fill="#D2B2E8"/><rect x="226" y="17" width="2" height="2" fill="#FFF2DD"/><rect x="351" y="33" width="1" height="1" fill="#A5C886"/><rect x="132" y="36" width="1" height="1" fill="#D2B2E8"/><rect x="158" y="36" width="1" height="1" fill="#FFF2DD"/><rect x="126" y="22" width="2" height="2" fill="#A5C886"/><rect x="25" y="7" width="1" height="1" fill="#D2B2E8"/><rect x="230" y="33" width="1" height="1" fill="#FFF2DD"/><rect x="359" y="42" width="1" height="1" fill="#A5C886"/><rect x="137" y="35" width="2" height="2" fill="#D2B2E8"/><rect x="78" y="50" width="1" height="1" fill="#FFF2DD"/><rect x="275" y="39" width="1" height="1" fill="#A5C886"/><rect x="9" y="48" width="1" height="1" fill="#D2B2E8"/><rect x="241" y="30" width="2" height="2" fill="#FFF2DD"/><rect x="353" y="30" width="1" height="1" fill="#A5C886"/><rect x="51" y="21" width="1" height="1" fill="#D2B2E8"/><rect x="214" y="19" width="1" height="1" fill="#FFF2DD"/><rect x="293" y="13" width="2" height="2" fill="#A5C886"/><rect x="324" y="15" width="1" height="1" fill="#D2B2E8"/><rect x="68" y="50" width="1" height="1" fill="#FFF2DD"/><rect x="338" y="25" width="1" height="1" fill="#A5C886"/>
 <path fill="#FFF2DD" d="M235 17h12v3h4v4h3v12h-3v4h-4v3h-12v-3h-4v-4h-3V24h3v-4h4z"/><path fill="#171722" d="M241 14h14v27h-6v-3h-6v-5h-4V22h2z"/>
@@ -153,13 +192,18 @@ input::placeholder{color:var(--magic);opacity:1}
 <button id="share-list" type="button" class="primary">Share this list</button>
 <label id="import-wrap"><span id="import-label">Import a list</span><input type="file" id="import-file" accept=".json,application/json" class="sr"></label>
 <button type="button" id="local-copy" hidden>Save an offline copy</button>
+<button type="button" id="sync-list" hidden>Sync now</button>
 <button type="button" id="exit-shared" hidden>Back to solo</button>
 <button type="button" id="stop-sharing" hidden>Delete shared list</button>
 <label id="owner-label" for="owner-url" hidden>Owner link: keep this to yourself.</label>
 <input id="owner-url" readonly hidden aria-labelledby="owner-label">
-<input id="share-url" readonly hidden aria-label="Guest invite">
+<div id="guest-share" hidden><label id="guest-label" for="share-url">Guest link</label><div id="guest-actions"><input id="share-url" readonly inputmode="none" aria-describedby="guest-copy-status"><span id="guest-copy-status" role="status"></span></div></div>
 </div><p id="share-status" role="status"></p>
-<div class="meter"><progress id="bar" aria-label="Packing progress"></progress><output id="score" aria-live="polite"></output></div>
+<section id="host-gate" aria-labelledby="host-title" hidden><h2 id="host-title"></h2><p id="host-summary"></p><p id="host-feedback" role="status"></p><a id="host-buy" target="_blank" rel="noopener noreferrer" hidden></a><button id="host-signin" type="button" hidden></button><button id="host-signout" type="button" hidden></button><button id="host-test" type="button" hidden></button><a id="host-canonical" href="https://rensutherland.com/packbeforedark/" hidden></a></section>
+<div class="meter" id="packing-meter"><div class="meter-track"><progress id="bar" aria-label="Packing progress"></progress><span id="solo-runner" aria-hidden="true" hidden><svg viewBox="0 -1 16 14" shape-rendering="crispEdges"><path fill="#131323" d="M1 2h2V0h3v2h2V0h3v3h2v3h2v4H0V6h1z"/><path fill="#A5C886" d="M3 2h2v1h4V2h2v2h1v4H2V5h1z"/><path fill="#CCE8AE" d="M4 6h6v2H4z"/><path fill="#131323" d="M4 3h1v1H4z M9 3h1v1H9z"/><path fill="#536C50" d="M2 8h3v1H2z M10 8h3v1h-3z"/></svg></span></div><output id="score" aria-live="polite"></output></div>
+<p id="surprise-status" role="status">Finish your list to unlock a surprise.</p>
+<a id="bonus-open" href="platformer.html?theme=camp" hidden>Play the bonus</a>
+<div id="solo-invite" hidden><p id="solo-caption"></p></div>
 <section id="camp-race" aria-labelledby="race-title" hidden><h2 id="race-title"></h2><p id="race-guide"></p><div id="race-animals" class="race-buttons" role="group" hidden></div><div id="race-board"></div><p id="race-result" role="status" hidden></p><button type="button" id="race-mode" hidden></button></section>
 <div id="pockets" class="inv-pockets" role="group" aria-label="Backpack pockets"></div><p class="inv-message" id="tap">Tap a slot to pack it.</p><div id="inventory"><div id="groups" class="grid"></div></div>
 <section class="adder"><h2 id="addhead">Add something to pack</h2><form id="add" class="fields"><label class="sr" for="name" id="namelabel">Item name</label><input id="name" placeholder="e.g. Extra socks" maxlength="150" required><label class="sr" for="category" id="catlabel">Category</label><select id="category"></select><button id="addbutton" class="primary" type="submit">+ Add item</button></form></section>
@@ -177,8 +221,27 @@ try{const previous=JSON.parse(localStorage.getItem(key));if(previous&&Array.isAr
 }}catch(e){}
 if(state.title==='Camp Kit'||state.title==='Pack Before Dark')state.title=config.title;
 function save(){if(linked)return;try{localStorage.setItem(key,JSON.stringify(state));}catch(e){savingFailed=true;$('hint').textContent=tr('nosave');}}
-function progress(){const n=state.items.filter(x=>x.done).length,total=state.items.length;$('bar').max=total||1;$('bar').value=n;$('score').textContent=n+' / '+total+tr('packed')+(total&&n===total?tr('ready'):'');}
-function motion(){$('scene').classList.toggle('paused',state.paused);$('motion').setAttribute('aria-pressed',state.paused);$('motion').textContent=tr(state.paused?'motion1':'motion0');}
+let soloPacked=null;
+function progress(){
+ const n=state.items.filter(x=>x.done).length,total=state.items.length,solo=!linked;
+ const runner=$('solo-runner');
+ $('bar').max=total||1;$('bar').value=n;$('score').textContent=n+' / '+total+tr('packed')+(total&&n===total?tr('ready'):'');
+ const unlocked=total>0&&n===total;
+ $('surprise-status').textContent=unlocked?L('Surprise unlocked!','¡Sorpresa desbloqueada!'):L('Finish your list to unlock a surprise.','Termina tu lista para desbloquear una sorpresa.');
+ $('surprise-status').classList.toggle('is-ready',unlocked);
+ $('bonus-open').textContent=L('Play the bonus','Jugar al nivel extra');
+ const avatar=state.race?.players?.find(q=>q.you)?.animal;
+ $('bonus-open').setAttribute('href','platformer.html?theme=camp'+(['frog','bear','raccoon','squirrel','skunk','possum','gecko'].includes(avatar)?'&animal='+avatar:''));
+ $('bonus-open').hidden=!unlocked;
+ $('packing-meter').classList.toggle('solo-meter',solo);runner.hidden=!solo;
+ document.body.classList.toggle('solo-mode',solo);
+ if(!solo){soloPacked=null;return;}
+ if(soloPacked!==null&&n>soloPacked&&!state.paused){
+  runner.classList.remove('solo-hop');void runner.offsetWidth;runner.classList.add('solo-hop');
+ }else if(n!==soloPacked){runner.classList.remove('solo-hop');}
+ runner.style.setProperty('--frog-progress',((total?n/total:0)*100)+'%');soloPacked=n;
+}
+function motion(){document.body.classList.toggle('solo-paused',state.paused);$('scene').classList.toggle('paused',state.paused);$('motion').setAttribute('aria-pressed',state.paused);$('motion').textContent=tr(state.paused?'motion1':'motion0');}
 
 const pocketNames={'Sleep & shelter':'Sleep','Camp kitchen':'Kitchen','Light & power':'Power','Camp comfort':'Comfort','Extras':'Extras'};
 const iconArt={
@@ -262,7 +325,7 @@ function render(){
   for(const i of items){
    const row=document.createElement('div'),label=document.createElement('label'),check=document.createElement('input'),text=document.createElement('span'),del=document.createElement('button');
    row.className='row';check.type='checkbox';check.checked=i.done;text.textContent=textItem(i);
-   check.onchange=()=>{if(linked){const done=check.checked;check.checked=i.done;void pushShared({op:"check",id:i.id,done,animal:state.race?.players.find(p=>p.you)?.animal});return;}i.done=check.checked;save();progress();};const mark=document.createElement('span');mark.className='mark';mark.append(check,slotIcon(g,i.text));label.append(mark,text);
+   check.onchange=()=>{if(linked){const done=check.checked;void pushShared({op:"check",id:i.id,done,animal:state.race?.players.find(p=>p.you)?.animal});return;}i.done=check.checked;save();progress();};const mark=document.createElement('span');mark.className='mark';mark.append(check,slotIcon(g,i.text));label.append(mark,text);
    del.type='button';del.className='remove';del.textContent='X';del.setAttribute('aria-label',tr('remove')+textItem(i));del.onclick=()=>ask({title:isES()?'Quitar artículo':'Remove item',copy:textItem(i),accept:isES()?'Quitar':'Remove',action:()=>{if(linked){void pushShared({op:'remove',id:i.id});return;}state.items=state.items.filter(x=>x.id!==i.id);save();render();}});
    row.append(label,del);slots.append(row);
   }
@@ -280,6 +343,7 @@ const linkedGroups=['Sleep & shelter','Camp kitchen','Light & power','Camp comfo
 const linkedSpanish={};
 const L=(en,es)=>isES()?es:en;
 let linked=null, linkedRevision=0, linking=false, linkedBusy=false, knownGuest=null, linkedGroupMemo='', queued=false, linkUnavailable=false;
+const pendingChanges=[];
 const apiRoot='/packbeforedark/api/lists';
 const raceNames={frog:['Frog','Rana'],bear:['Bear','Oso'],raccoon:['Raccoon','Mapache'],squirrel:['Squirrel','Ardilla'],skunk:['Skunk','Zorrillo'],possum:['Possum','Zarigüeya'],gecko:['Gecko','Geco']};
 const raceArt={
@@ -381,9 +445,21 @@ function buildPockets(){
 }
 function notice(en,es){$('share-status').textContent=L(en,es);}
 function shareCopy(){
- $('share-list').textContent=linked?L('Copy guest invite','Copiar invitación'):L('Share this list','Compartir esta lista');
+ const invite=$('solo-invite'),share=$('share-list'),solo=!linked;
+ const mount=solo?invite:$('guest-actions');
+ if(share.parentElement!==mount)mount.append(share);
+ invite.hidden=!solo;
+ const guestLink=currentGuestLink();
+ $('guest-share').hidden=!guestLink;
+ $('guest-label').textContent=L('Guest link (tap to copy)','Enlace de invitación (toca para copiar)');
+ if($('share-url').value!==guestLink){$('share-url').value=guestLink;$('guest-copy-status').textContent='';}
+ $('solo-caption').textContent=L('Share your list to unlock more critters and start a race.','Comparte tu lista para desbloquear más animalitos e iniciar una carrera.');
+ if(solo)share.setAttribute('aria-describedby','solo-caption');else share.removeAttribute('aria-describedby');
+ $('share-list').textContent=linked?L('Copy guest link','Copiar enlace de invitación'):L('Share this list','Compartir esta lista');
  $('import-label').textContent=L('Import a list','Importar una lista');$('local-copy').textContent=L('Save an offline copy','Guardar copia sin conexión');
  $('stop-sharing').textContent=L('Delete shared list','Eliminar lista compartida');
+ $('sync-list').textContent=L('Sync now','Sincronizar ahora');
+ $('sync-list').hidden=!linked;
  $('exit-shared').textContent=L('Back to solo','Volver al modo individual');
  $('import-wrap').hidden=!!linked;
  $('exit-shared').hidden=!linked;
@@ -391,7 +467,95 @@ function shareCopy(){
  $('stop-sharing').hidden=!linked?.isOwner;
  $('share-list').hidden=!!linked?.isOwner && !knownGuest;
  $('uncheck').hidden=!!linked;
+ drawHostGate();
 }
+const purchaseRoot='/packbeforedark/api/host/';
+const purchaseCanonical='https://rensutherland.com/packbeforedark/';
+const purchaseLinkPattern=/^https:\/\/rensutherland\.itch\.io\/[a-z0-9][a-z0-9-]{0,100}$/;
+const hostTest=new URLSearchParams(location.search).get('host-check')==='1';
+const hostDiagCode=/^(?:flow-cookie|flow-state|flow-db|flow-missing|code-invalid|token-fetch|token-json|token-schema|ownership-fetch|ownership-json|ownership-schema|session-db|session-cookie|(?:token|ownership)-http-[1-5][0-9]{2})$/;
+let hostOffer=null,hostOutcome='',hostOpen=false,hostStage='';
+async function hostAPI(action,method='GET'){
+ return fetch(purchaseRoot+action,{method,mode:'same-origin',credentials:'same-origin',cache:'no-store',referrerPolicy:'no-referrer',headers:hostTest?{'X-Pack-Host-Check':'1'}:{}});
+}
+function drawHostGate(){
+ const panel=$('host-gate');panel.hidden=!!linked||!hostOpen;
+ if(panel.hidden)return;
+ const preview=hostOffer?.mode==='verify';
+ $('host-title').textContent=preview?L('Host Pass verification test','Prueba de acceso de anfitrión'):L('Host a shared list','Organiza una lista compartida');
+ $('host-summary').textContent=preview?L('Test only. Shared lists are still free. Checking access does not create a list or charge you.','Solo una prueba. Las listas compartidas siguen siendo gratis. Verificar el acceso no crea una lista ni te cobra nada.'):L('Solo packing and joining are free. Only the person who creates a shared list needs the $5 Host Pass.','Empacar por tu cuenta y unirte son gratis. Solo quien crea la lista compartida necesita el Pase de $5.');
+ const action=$('host-buy'),signin=$('host-signin'),signout=$('host-signout'),canonical=$('host-canonical');
+ action.textContent=L('Get the $5 pass on itch.io','Compra el pase de $5 en itch.io');
+ signin.textContent=preview?L('Verify a test entitlement on itch.io','Verificar el acceso de prueba en itch.io'):L('Already own it? Check on itch.io','¿Ya lo compraste? Verifica en itch.io');
+ $('host-test').textContent=L('Check hosting entitlement','Comprobar el acceso de anfitrión');
+ $('host-test').hidden=!hostTest||hostOffer?.enabled!==true;
+ signout.textContent=L('Forget this host login','Cerrar esta sesión de anfitrión');
+ canonical.textContent=L('Open on RenSutherland.com','Abrir en RenSutherland.com');
+ canonical.hidden=hostOutcome!=='canonical';
+ const show=hostOffer?.enabled===true;
+ action.hidden=!show||hostOffer.verified||!purchaseLinkPattern.test(hostOffer.product??'');
+ if(!action.hidden)action.href=hostOffer.product;else action.removeAttribute('href');
+ signin.hidden=!show||hostOffer.verified;
+ signout.hidden=!show||!hostOffer.verified;
+ const info={
+  verified:preview?['Test ownership verified. No shared list was created.','Se verificó el acceso de prueba. No se creó ninguna lista compartida.']:["You're verified. Tap Share this list to create the invite.",'Ya tienes acceso. Elige Compartir esta lista para crear la invitación.'],
+  'test-allow':['Access check: this browser would be allowed to host.','Comprobación: este navegador tendría acceso para compartir.'],
+  'test-deny':['Access check: this browser would not be allowed to host.','Comprobación: este navegador no tendría acceso para compartir.'],
+  'not-owned':preview?['No test ownership was found on this itch.io account.','No encontramos acceso de prueba en esta cuenta de itch.io.']:['No pass found. If you paid without an itch.io account, link the purchase to the account you sign in with.','No encontramos el pase. Si compraste sin una cuenta de itch.io, vincula la compra a la cuenta que usas para iniciar sesión.'],
+  denied:['Verification was canceled. Your solo list is unchanged.','Cancelaste la verificación. Tu lista individual no cambió.'],
+  'try-again':['Could not verify right now. Try again when ready.','No se pudo verificar. Inténtalo de nuevo cuando quieras.'],
+  canonical:['Hosting is available on RenSutherland.com. Your solo list is saved in this browser on its current site address.','Puedes compartir desde RenSutherland.com. Tu lista individual sigue guardada en este navegador, en la dirección actual.']
+ }[hostOutcome];
+ const debug=preview&&hostTest&&hostOutcome==='try-again'&&hostDiagCode.test(hostStage)?' '+L('Test stage: ','Etapa de prueba: ')+hostStage:'';
+ $('host-feedback').textContent=(info?L(...info):'')+debug;
+}
+async function refreshHostGate(outcome=''){
+ hostOpen=true;hostOutcome=outcome;
+ if(outcome==='canonical'){drawHostGate();return;}
+ try{
+  const r=await hostAPI('status');
+  if(!r.ok)throw Error();
+  hostOffer=await r.json();
+  if(!hostOffer.enabled){hostOpen=false;drawHostGate();return;}
+  if(hostOffer.verified)hostOutcome='verified';
+  else if(hostOutcome==='verified'){hostOutcome='try-again';if(hostOffer.mode==='verify')hostStage='session-cookie';}
+ }catch{hostOffer=null;hostOutcome='try-again';}
+ drawHostGate();
+}
+$('host-signin').onclick=async()=>{
+ $('host-signin').disabled=true;
+ try{
+  const r=await hostAPI('start','POST');
+  if(!r.ok)throw Error();
+  const {url}=await r.json(), next=new URL(url);
+  if(next.origin!=='https://itch.io'||next.pathname!=='/user/oauth')throw Error();
+  location.assign(next.href);
+ }catch{hostOutcome='try-again';drawHostGate();}
+ finally{$('host-signin').disabled=false;}
+};
+$('host-test').onclick=async()=>{
+ try{
+  const r=await hostAPI('check');
+  if(!r.ok&&r.status!==401)throw Error();
+  const {wouldAllowHosting}=await r.json();
+  if(typeof wouldAllowHosting!=='boolean')throw Error();
+  hostOutcome=wouldAllowHosting?'test-allow':'test-deny';
+ }catch{hostOutcome='try-again';}
+ drawHostGate();
+};
+$('host-signout').onclick=async()=>{
+ try{const r=await hostAPI('logout','POST');if(!r.ok)throw Error();await refreshHostGate();}
+ catch{hostOutcome='try-again';drawHostGate();}
+};
+function checkHostReturn(){
+ const match=location.hash.match(/^#host=(verified|not-owned|denied|try-again)(?:&stage=([a-z0-9-]{1,36}))?$/);
+ if(linked)return;
+ if(!match){if(hostTest)void refreshHostGate();return;}
+ if(hostTest&&match[1]==='try-again'&&hostDiagCode.test(match[2]??''))hostStage=match[2];
+ history.replaceState(null,'',location.pathname+(hostTest?'?host-check=1':''));
+ void refreshHostGate(match[1]);
+}
+
 function linkFor(id,token,isOwner=false){return location.origin+'/packbeforedark/#'+(isOwner?'manage':'join')+'='+id+'.'+token;}
 function readLink(){
  const match=location.hash.match(/^#(join|manage)=([0-9a-f-]{36})\.([0-9a-f]{64})$/i);
@@ -406,12 +570,24 @@ async function api(suffix='',method='GET',value){
   if(player)headers['X-Pack-Player']=player;
  }
  if(method==='GET'&&linkedRevision)headers['X-Pack-Revision']=String(linkedRevision);
- return fetch(apiRoot+suffix,{method,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers,body:value===undefined?undefined:JSON.stringify(value)});
+ return fetch(apiRoot+suffix,{method,credentials:!suffix&&method==='POST'?'same-origin':'omit',cache:'no-store',referrerPolicy:'no-referrer',headers,body:value===undefined?undefined:JSON.stringify(value)});
+}
+function currentGuestLink(){
+ if(!linked)return '';
+ const token=linked.isOwner?knownGuest:linked.token;
+ return token?linkFor(linked.id,token):'';
 }
 async function copyInvite(link){
- try{await navigator.clipboard.writeText(link);notice('Invite copied. Anyone with it can edit.','Invitación copiada. Quien tenga el enlace puede editar.');}
- catch{const field=$('share-url');field.hidden=false;field.value=link;field.focus();field.select();}
+ if(!link || link!==currentGuestLink())return;
+ const field=$('share-url'),status=$('guest-copy-status');
+ let copied=false;
+ try{await navigator.clipboard.writeText(link);copied=true;}catch{
+  field.focus();field.select();field.setSelectionRange(0,field.value.length);
+  try{copied=document.execCommand('copy');}catch{}
+ }
+ status.textContent=copied?L('Copied! Anyone with the guest link can edit.','¡Copiado! Quien tenga el enlace puede editar.'):L('Link selected. Use your device’s Copy command.','Enlace seleccionado. Usa la opción Copiar de tu dispositivo.');
 }
+$('share-url').onclick=()=>void copyInvite(currentGuestLink());
 function parseItems(items){
  if(!Array.isArray(items)||items.length>125)throw Error('invalid list');
  return items.map(i=>{
@@ -429,43 +605,69 @@ async function fetchShared(force=false){
  try{
   const r=await api('/'+linked.id);
   if(r.status===404){linkUnavailable=true;notice('This invite has expired or was deleted.','La invitación venció o se eliminó.');return;}
-  if(r.status===304){linkUnavailable=false;return;}
+  if(r.status===304){linkUnavailable=false;return true;}
   if(!r.ok)throw Error('unavailable');
   const body=await r.json();
   if(queued){return;}
   linkUnavailable=false;linkedRevision=body.revision;linked.isOwner=body.isOwner;
   state={...state,title:body.title,items:body.items,customList:true,race:body.race};
-  render();setSharedButtons();
+  render();setSharedButtons();return true;
  }catch {
   linkUnavailable=true;
   notice('Can’t sync right now. Your last loaded copy is still on screen.','No se pudo sincronizar. Sigue en pantalla la última copia cargada.');
  }finally{linking=false;if(queued&&!linkedBusy){queued=false;void fetchShared(true);}}
 }
-async function pushShared(change){
+$('sync-list').onclick=async()=>{
  if(!linked)return;
- if(linkedBusy || linkUnavailable){linkedRevision=0;queued=true;if(!linkedBusy&&!linking){queued=false;void fetchShared(true);}return;}
+ if(linkedBusy||linking){notice('Already syncing. Hang tight.','Sincronización en curso. Un momento.');return;}
+ const button=$('sync-list');button.disabled=true;
+ notice('Checking for updates…','Buscando cambios…');
+ try{if(await fetchShared(true))notice('Up to date.','Lista al día.');}
+ finally{button.disabled=false;}
+};
+async function pushShared(change){
+ if(!linked)return false;
+ let resolveChange;
+ const completion=new Promise(resolve=>{resolveChange=resolve;});
+ pendingChanges.push({change,id:linked.id,complete:resolveChange});
+ if(!linkedBusy)void flushShared();
+ return completion;
+}
+async function flushShared(){
+ if(linkedBusy||!linked||!pendingChanges.length)return;
  linkedBusy=true;queued=linking;
+ let notSaved=false;
  try{
-  const r=await api('/'+linked.id,'PATCH',change);
-  if(!r.ok)throw Error('not saved');
- }catch {
-  notice('That change wasn’t saved. Retrying the sync.','No se guardó el cambio. Volviendo a sincronizar.');
+  while(pendingChanges.length){
+   const entry=pendingChanges.shift();
+   if(entry.id!==linked?.id){entry.complete(false);continue;}
+   try{
+    const r=await api('/'+entry.id,'PATCH',entry.change);
+    if(!r.ok)throw Error('not saved');
+    entry.complete(true);
+   }catch{
+    notSaved=true;entry.complete(false);
+   }
+  }
  }finally{
   linkedBusy=false;linkedRevision=0;
-  if(!linking){queued=false;void fetchShared(true);}
+  if(!linking){queued=false;await fetchShared(true);}
+  if(notSaved)notice('Some changes may not have synced. Check the list before retrying.','Es posible que algunos cambios no se sincronizaran. Revisa la lista antes de volver a intentarlo.');
  }
 }
 $('share-list').onclick=async()=>{
- if(linked){await copyInvite(linkFor(linked.id,knownGuest||linked.token));return;}
+ if(linked){await copyInvite(currentGuestLink());return;}
  if(linkedBusy)return;
  linkedBusy=true;$('share-list').disabled=true;
  try{
   const r=await api('','POST',{title:state.title,items:parseItems(state.items)});
+  if(r.status===401){await refreshHostGate();return;}
+  if(r.status===403&&location.origin!=='https://rensutherland.com'){await refreshHostGate('canonical');return;}
   if(!r.ok)throw Error('create failed');
   const b=await r.json();
   linked={id:b.id,token:b.owner,isOwner:true};knownGuest=b.guest;linkedRevision=0;
   try{localStorage.setItem('pack-guest-'+b.id,b.guest);}catch{}
-  history.replaceState(null,'',linkFor(b.id,b.owner,true));shareCopy();
+  history.replaceState(null,'',linkFor(b.id,b.owner,true));shareCopy();progress();
   $('owner-url').hidden=false;$('owner-url').value=linkFor(b.id,b.owner,true);
   $('owner-label').hidden=false;
   await copyInvite(linkFor(b.id,b.guest));
@@ -502,7 +704,10 @@ function startSharing(){
  }else render();
  setInterval(()=>{if(linked&&!document.hidden)void fetchShared();},5000);
  document.addEventListener('visibilitychange',()=>{if(linked&&!document.hidden)void fetchShared(true);});
+ window.addEventListener('focus',()=>{if(linked&&!document.hidden)void fetchShared(true);});
+ window.addEventListener('hashchange',()=>location.reload());
 }
 
 startSharing();
+checkHostReturn();
 </script></body></html>
