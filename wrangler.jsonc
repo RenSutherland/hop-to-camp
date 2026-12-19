@@ -1,0 +1,17 @@
+{
+  "name": "hop-to-camp",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "PACK_LISTS_DB",
+      "database_name": "hop-to-camp",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}
